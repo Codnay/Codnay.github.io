@@ -134,7 +134,7 @@
     const info = document.getElementById("bc-coset-info");
     if (!grid || !info) return;
 
-    const labels = ["S", "t₁", "t₂", "t₃", "t₄", "t₅", "t₆", "t₇", "t₈"];
+    const labels = ["Core", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"];
     // Compute exact min pairwise distance between coset i and coset j
     const minDist = Array.from({ length: 9 }, () => new Array(9).fill(99));
     for (let i = 0; i < 9; i++) {
@@ -156,18 +156,13 @@
 
     function describe(i, j) {
       const md = minDist[i][j];
-      const ip = popcount(LEADERS[i] & LEADERS[j]) & 1;
       if (i === j) {
-        const kind = i === 0 ? "doubly-even core S" : "singly-even coset " + labels[i] + " ⊕ S (leader " + LEADERS[i] + ")";
+        const kind = i === 0 ? "base 64-word core" : "shifted copy #" + i + " (offset " + LEADERS[i] + ")";
         info.innerHTML =
-          "<b>(" + labels[i] + ", " + labels[i] + ")</b>: " + kind +
-          " · intra-coset d<sub>min</sub> = <b>" + md + "</b> (weights ≡ 0 mod 4 within coset).";
+          "<b>" + labels[i] + "</b> (" + kind + "): every pair inside this group differs by at least <b>" + md + " bits</b>.";
       } else {
-        const rule = i === 0 || j === 0
-          ? "core vs singly-even coset (t ∈ S⊥)"
-          : "⟨" + labels[i] + ", " + labels[j] + "⟩ = <b>" + ip + "</b> (mod 2) → wt(tᵢ ⊕ tⱼ) ≡ 2 mod 4";
         info.innerHTML =
-          "<b>(" + labels[i] + ", " + labels[j] + ")</b>: inter-coset d<sub>min</sub> = <b>" + md + "</b> · " + rule + " · weight 8 impossible.";
+          "<b>" + labels[i] + " vs " + labels[j] + "</b>: every pair across these two groups differs by at least <b>" + md + " bits</b> (distance 8 impossible).";
       }
     }
 
@@ -280,12 +275,12 @@
         sha === EXPECTED_SHA256;
 
       elStatus.textContent = pass
-        ? "PASS · 576 unique words · 165,600 pairs checked in " + elapsed + " ms"
+        ? "PASS · all 576 unique · 165,600 pairs checked in " + elapsed + " ms"
         : "FAIL";
       elStatus.className = pass ? "bc-ok-txt" : "bc-bad-txt";
-      elDmin.textContent = "d_min(27) = " + dmin27 + " · d_min(26) = " + dmin26 + " · pairs at d=8: " + wt8Count;
-      elPunc.textContent = (puncOk ? "27/27 puncturings d_min=9" : "fail") + " · " + (balanced ? "27/27 cols 288/288" : "unbalanced");
-      elSha.textContent = sha.slice(0, 16) + "…" + sha.slice(-12) + (sha === EXPECTED_SHA256 ? " (exact match)" : " (mismatch)");
+      elDmin.textContent = dmin27 + " bits (27-bit) · " + dmin26 + " bits (26-bit) · pairs at 8: " + wt8Count;
+      elPunc.textContent = (balanced ? "27/27 bits balanced 288/288" : "unbalanced") + " · " + (puncOk ? "all 27 drops valid" : "fail");
+      elSha.textContent = sha.slice(0, 14) + "…" + sha.slice(-10) + (sha === EXPECTED_SHA256 ? " (exact match)" : " (mismatch)");
 
       btn.disabled = false;
       btn.textContent = "↻ Re-verify (" + elapsed + " ms)";
@@ -306,7 +301,7 @@
     if (!canvas || !bitgrid) return;
 
     const ctx = canvas.getContext("2d");
-    const cosetNames = ["S", "t₁", "t₂", "t₃", "t₄", "t₅", "t₆", "t₇", "t₈"];
+    const cosetNames = ["Core", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"];
     const cosetColors = [
       "#2a4f8f", // core S (blueprint blue)
       "#c8551c", "#b84b18", "#d4622a", "#a94316",
@@ -418,7 +413,7 @@
         ctx.font = "600 11px Geist Mono, ui-monospace, monospace";
         ctx.textAlign = "left";
         ctx.fillText(
-          (c === 0 ? "Doubly-even core S" : "Singly-even coset " + cosetNames[c] + " ⊕ S (leader " + LEADERS[c] + ")") + " · 64 words",
+          (c === 0 ? "Base Core" : "Shifted copy #" + c + " (offset " + LEADERS[c] + ")") + " · 64 messages",
           LEFT, 12
         );
         for (let o = 0; o < 64; o++) {
@@ -482,21 +477,21 @@
       const sb = bits27(wb);
       const sx = bits27(x);
 
-      aMeta.textContent = "#" + idxA + " · " + cosetNames[ca] + " · wt " + popcount(wa);
-      bMeta.textContent = "#" + idxB + " · " + cosetNames[cb] + " · wt " + popcount(wb);
+      aMeta.textContent = "#" + idxA + " · " + cosetNames[ca] + " · " + popcount(wa) + " ones";
+      bMeta.textContent = "#" + idxB + " · " + cosetNames[cb] + " · " + popcount(wb) + " ones";
       distVal.textContent = String(d);
       if (idxA === idxB) {
-        distOk.textContent = "SAME WORD";
+        distOk.textContent = "SAME MESSAGE";
         distOk.className = "bc-badge-same";
       } else {
-        distOk.textContent = "≥ 10 PASS (wt mod 4 = " + (d % 4) + ")";
+        distOk.textContent = "≥ 10 PASS";
         distOk.className = "bc-badge-ok";
       }
 
       slotA.classList.toggle("active", activeSlot === "A");
       slotB.classList.toggle("active", activeSlot === "B");
-      slotA.innerHTML = (activeSlot === "A" ? "Picking: " : "") + "<b>Word A</b> <span>" + aMeta.textContent + "</span>";
-      slotB.innerHTML = (activeSlot === "B" ? "Picking: " : "") + "<b>Word B</b> <span>" + bMeta.textContent + "</span>";
+      slotA.innerHTML = (activeSlot === "A" ? "Picking: " : "") + "<b>A</b> <span>" + aMeta.textContent + "</span>";
+      slotB.innerHTML = (activeSlot === "B" ? "Picking: " : "") + "<b>B</b> <span>" + bMeta.textContent + "</span>";
 
       const makeCells = (str, clsFn) =>
         Array.from(str)
@@ -529,17 +524,17 @@
           const w = CODE.words[idx];
           const c = CODE.cosetOf[idx];
           readout.textContent =
-            "Word #" + idx + " (" + cosetNames[c] + ") · int26=" + (w & MASK26) +
-            " · wt27=" + popcount(w) + " · click to assign to Word " + activeSlot;
+            "Message #" + idx + " (" + cosetNames[c] + ") · " + popcount(w) +
+            " ones · click to pick for " + activeSlot;
         } else {
-          readout.textContent = "Click any codeword in the atlas to set Word A or Word B";
+          readout.textContent = "Click any strip to pick Message A or Message B";
         }
         drawAtlas();
       }
     });
     canvas.addEventListener("mouseleave", () => {
       hoverIdx = -1;
-      readout.textContent = "Click any codeword in the atlas to set Word A or Word B";
+      readout.textContent = "Click any strip to pick Message A or Message B";
       drawAtlas();
     });
     canvas.addEventListener("click", (e) => {

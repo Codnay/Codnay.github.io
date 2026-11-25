@@ -6,29 +6,29 @@
     <description>Notes on robot learning, simulation and RL post-training.</description>
     <language>en</language>
     <item>
-      <title>Breaking a 46-year-old record in coding theory</title>
+      <title>Breaking a 46-year-old coding theory record</title>
       <link>https://codnay.github.io/blog/breaking-a-46-year-old-coding-theory-record/</link>
       <guid>https://codnay.github.io/blog/breaking-a-46-year-old-coding-theory-record/</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
-      <description>An explicit nonlinear (27, 576, 10) binary code proving A₂(26, 9) = A₂(27, 10) ≥ 576 (+64 codewords past Piret&#x27;s 1980 linear ceiling). Verify all 165,600 pairs live in your browser.</description>
+      <description>How many 27-bit messages can you pack so every pair differs in at least 10 bits? The record was 512 since 1980. We found 576 — verify all 165,600 pairs live in your browser.</description>
       <content:encoded><![CDATA[<div class="wx-tldr">
-<p><strong>TL;DR</strong> For <strong>46 years</strong>, the largest known binary error-correcting code of length 27 and minimum Hamming distance 10 had <strong>512 codewords</strong> (P. Piret, 1980) — the exact ceiling for any linear code.</p>
-<p>We constructed an explicit <strong>576-word nonlinear code</strong> (<strong>+64 codewords, +12.5%</strong>), proving <strong>A₂(26, 9) = A₂(27, 10) ≥ 576</strong>. The whole construction fits in <strong>6 binary generator rows and 9 integers</strong>: one doubly-even [27, 6, 12] core plus 8 singly-even cosets whose pairwise inner-product matrix is J₈ − I₈.</p>
-<p>You don&rsquo;t have to take my word for it — <strong>click Verify below</strong> to reconstruct all 576 codewords and check all <strong>165,600 pairs</strong> live in your browser in ~15 ms. Archived on <a href="https://doi.org/10.5281/zenodo.24533121">Zenodo (10.5281/zenodo.24533121)</a> and submitted to <a href="https://aeb.win.tue.nl/codes/binary-1.html">Andries Brouwer&rsquo;s table</a>.</p>
+<p><strong>TL;DR</strong> Imagine sending <strong>27-bit messages</strong> over a noisy radio where up to <strong>4 bits can randomly flip</strong>. You want as many valid messages as possible, with every pair <strong>at least 10 bits apart</strong>.</p>
+<p>Since <strong>1980</strong>, the world record on <a href="https://aeb.win.tue.nl/codes/binary-1.html">Andries Brouwer&rsquo;s table</a> was <strong>512</strong>. We found <strong>576</strong> (<strong>+64 more messages</strong>) using a tiny recipe: <strong>6 binary rows and 9 numbers</strong>.</p>
+<p><strong>Click Verify below</strong> to check all <strong>165,600 pairs</strong> live in your browser (~15 ms). Archived on <a href="https://doi.org/10.5281/zenodo.24533121">Zenodo (10.5281/zenodo.24533121)</a>.</p>
 </div>
 <div class="wx-panels">
   <div class="bbox wx-panel">
     <span class="label">record 0.99</span>
     <div class="wx-txt">
-      <b>A 46-year-old lower bound in Brouwer's table, broken</b>
+      <b>A 46-year-old world record, broken</b>
       <span class="wx-big">576</span>
-      <span class="wx-small">up from 512 (P. Piret, 1980) · +64 codewords (+12.5%) past the exact binary linear ceiling</span>
+      <span class="wx-small">27-bit messages spaced 10 bits apart — up from 512 (held since 1980)</span>
     </div>
-    <div class="bc-brouwer" aria-label="Excerpt of Andries Brouwer's binary-1.html table highlighting cell (27, 10) moving from 512 to 576">
-      <div class="bc-bhead"><span>aeb.win.tue.nl/codes/binary-1.html</span><button type="button" class="bc-mini-btn" id="bc-toggle-year">show 1980</button></div>
+    <div class="bc-brouwer" aria-label="Excerpt of Andries Brouwer's table showing length 27, spacing 10 moving from 512 to 576">
+      <div class="bc-bhead"><span>Brouwer's official table</span><button type="button" class="bc-mini-btn" id="bc-toggle-year">show 1980</button></div>
       <table class="bc-btable">
         <thead>
-          <tr><th>n \ d</th><th>8</th><th>10</th><th>12</th></tr>
+          <tr><th>bits \ gap</th><th>8</th><th>10</th><th>12</th></tr>
         </thead>
         <tbody>
           <tr><td>25</td><td>2048–5421</td><td>256–444</td><td>36–37</td></tr>
@@ -41,63 +41,56 @@
   </div>
 
   <div class="bbox wx-panel">
-    <span class="label">structure</span>
+    <span class="label">how it fits</span>
     <div class="wx-txt">
-      <b>Nine cosets of a doubly-even [27, 6, 12] core</b>
+      <b>Nine shifted copies of one 64-word core</b>
       <span class="wx-big">9×64</span>
-      <span class="wx-small">1 doubly-even stabilizer S + 8 singly-even cosets with pairwise inner-product matrix J₈ − I₈</span>
+      <span class="wx-small">1 wide base group (spacing 12) + 8 clever shifts (spacing 10)</span>
     </div>
     <div class="bc-matrix-wrap">
-      <div class="bc-matrix" id="bc-coset-matrix" role="grid" aria-label="9 by 9 coset minimum distance matrix"></div>
-      <div class="bc-matrix-info" id="bc-coset-info">Hover or tap any cell: blue diagonal = d<sub>min</sub> 12 inside each coset · orange off-diagonal = d<sub>min</sub> 10 across cosets.</div>
+      <div class="bc-matrix" id="bc-coset-matrix" role="grid" aria-label="9 by 9 group spacing grid"></div>
+      <div class="bc-matrix-info" id="bc-coset-info">Hover or tap any square: blue = 12 bits apart inside one group · orange = 10 bits apart between groups.</div>
     </div>
   </div>
 
   <div class="bbox wx-panel">
     <span class="label">live proof</span>
     <div class="wx-txt">
-      <b>Reconstruct &amp; certify every pair right here</b>
+      <b>Don't trust it — verify it right now</b>
       <span class="wx-big">165,600</span>
-      <span class="wx-small">exact pairwise distances + all 27 puncturings + 288/288 bit balance + SHA-256 check in your browser</span>
+      <span class="wx-small">every single message pair checked live in your browser</span>
     </div>
     <div class="bc-verifier">
       <button type="button" class="bc-run-btn" id="bc-verify-btn">▶ Verify all 165,600 pairs now</button>
       <div class="bc-vlog" id="bc-verify-log" aria-live="polite">
-        <div class="bc-vrow"><span>status</span><b id="bc-v-status">ready (reconstructs live from 6 rows + 9 ints)</b></div>
-        <div class="bc-vrow"><span>min dist (27-bit / 26-bit)</span><b id="bc-v-dmin">—</b></div>
-        <div class="bc-vrow"><span>all 27 puncturings &amp; balance</span><b id="bc-v-punc">—</b></div>
-        <div class="bc-vrow"><span>canonical SHA-256</span><b id="bc-v-sha">—</b></div>
+        <div class="bc-vrow"><span>status</span><b id="bc-v-status">ready (builds all 576 live from 6 rows + 9 numbers)</b></div>
+        <div class="bc-vrow"><span>closest pair</span><b id="bc-v-dmin">—</b></div>
+        <div class="bc-vrow"><span>bit balance</span><b id="bc-v-punc">—</b></div>
+        <div class="bc-vrow"><span>fingerprint</span><b id="bc-v-sha">—</b></div>
       </div>
     </div>
   </div>
 </div>
 
-<h2 id="01-the-46-year-ceiling">01 · The 46-year ceiling<a class="headerlink" href="#01-the-46-year-ceiling" title="Link to this section">#</a></h2>
-<p>Pick a set of 27-bit binary strings so that <strong>any two strings differ in at least 10 bit positions</strong>. How many strings can you pack inside {0, 1}²⁷? Mathematicians call that number <strong>A₂(27, 10)</strong> (equivalently A₂(26, 9), by dropping the overall even-parity bit).</p>
-<p>Since 1980, the entry in <a href="https://aeb.win.tue.nl/codes/binary-1.html">Andries Brouwer&rsquo;s canonical table</a> has been stuck at <strong>512–1585</strong>:</p>
-<ul>
-<li><strong>Lower bound <code>512</code>:</strong> P. Piret&rsquo;s linear [27, 9, 10] code (shortened from [28, 10, 10]).</li>
-<li><strong>Linear ceiling <code>512</code>:</strong> <a href="https://www.codetables.de/">Grassl&rsquo;s tables</a> prove no binary linear [27, 10, 10] code exists. To beat 512, you <strong>must</strong> leave linear vector spaces behind.</li>
-<li><strong>SDP upper bound <code>1,585</code>:</strong> Gijswijt, Mittelmann, and Schrijver (2012) — a 3.1× gap sitting untouched for decades.</li>
-</ul>
-<p>Even the recent October 2026 wave of improvements — Ota–Osa–Harada (<code>arXiv:2610.11609</code>), Milshtein (<code>arXiv:2610.23626</code>), and Chen–Zhu–Long (<code>10.5281/zenodo.23599650</code>) — improved neighboring entries like (24, 10) and (25, 10) while leaving (27, 10) at 512.</p>
-<h2 id="02-the-trick-kill-weight-8-for-free">02 · The trick: kill weight 8 for free<a class="headerlink" href="#02-the-trick-kill-weight-8-for-free" title="Link to this section">#</a></h2>
-<p>If you pack even-weight 27-bit strings at minimum distance 10, the single hardest collision to avoid is <strong>Hamming distance 8</strong> — there are C(27, 8) = 2,220,075 vectors of weight 8 around every codeword.</p>
-<p>Instead of fighting weight 8 directly, you can eliminate it <strong>algebraically</strong> by working modulo 4:</p>
+<h2 id="01-the-puzzle">01 · The puzzle<a class="headerlink" href="#01-the-puzzle" title="Link to this section">#</a></h2>
+<p>Pick a codebook of <strong>27-bit strings</strong> (<code>0</code>s and <code>1</code>s) so that <strong>any two strings differ in at least 10 spots</strong> — like packing tennis balls inside a 27-dimensional box so none overlap.</p>
+<p>Since 1980, the best known codebook held <strong>512</strong> strings using a rigid, crystal-like (&ldquo;linear&rdquo;) grid. Mathematicians already proved <strong>no linear grid can ever pass 512</strong> — to beat it, you have to break the symmetry.</p>
+<h2 id="02-the-trick-make-distance-8-impossible">02 · The trick: make distance 8 impossible<a class="headerlink" href="#02-the-trick-make-distance-8-impossible" title="Link to this section">#</a></h2>
+<p>Almost every collision happens at <strong>distance 8</strong> — there are 2.2 million ways two strings can be 8 bits apart. Instead of dodging them one by one, we rig the bit counts <strong>mod 4</strong> so distance 8 can never occur:</p>
 <div class="bc-parity-box">
-  <div class="wx-math" role="img" aria-label="Doubly-even core S plus 8 singly-even cosets with pairwise inner product 1 mod 2 gives 576 codewords with zero weight-8 collisions">
-    <div class="wx-chip s"><b>Core S</b><span>[27, 6, 12] · wt ≡ 0 (mod 4)</span></div><span class="wx-op">⊔</span>
-    <div class="wx-chip e"><b>8 cosets tᵢ ⊕ S</b><span>tᵢ ∈ S⊥ · wt ≡ 2 (mod 4)</span></div><span class="wx-op">+</span>
-    <div class="wx-chip"><b>⟨tᵢ, tⱼ⟩ = 1</b><span>pairwise J₈ − I₈ (mod 2)</span></div><span class="wx-op">=</span>
-    <div class="wx-chip e"><b>576 words</b><span>weight 8 impossible</span></div>
-  </div>
-  <div class="bc-mod4" aria-label="Allowed even Hamming weights from 0 to 22">
-    <div class="bc-mod4-head"><span>Even distances in C<sub>ext</sub></span><span class="muted">mod 4 parity blocks d = 4, 8 completely</span></div>
+  <ol class="wx-steps">
+    <li><b>Start wide</b><span>Take a tiny 64-word core where every string has 12, 16, or 20 ones (multiples of 4).</span></li>
+    <li><b>Shift by 2 (mod 4)</b><span>Add an offset with remainder 2 (mod 4). Every shifted word automatically skips weight 8.</span></li>
+    <li><b>Stack 8 copies</b><span>Pick 8 offsets whose 1s always overlap an odd number of times. Cross-differences skip 8 too.</span></li>
+    <li><b>576 messages</b><span>1 core + 8 shifted copies = 9 × 64 = 576 strings, with zero collisions below 10.</span></li>
+  </ol>
+  <div class="bc-mod4" aria-label="Allowed even distances between any two messages">
+    <div class="bc-mod4-head"><span>Possible gaps between two messages</span><span class="muted">mod-4 trick locks out gap 8 completely</span></div>
     <div class="bc-mod4-row">
       <span class="bc-w dead">2</span>
       <span class="bc-w dead">4</span>
       <span class="bc-w dead">6</span>
-      <span class="bc-w blocked" title="Automatically impossible: wt ≡ 2 (mod 4) across cosets and d(S) = 12 inside S">8 ✕</span>
+      <span class="bc-w blocked" title="Impossible by construction">8 ✕</span>
       <span class="bc-w hit-e">10</span>
       <span class="bc-w hit-s">12</span>
       <span class="bc-w hit-e">14</span>
@@ -106,108 +99,97 @@
       <span class="bc-w hit-s">20</span>
       <span class="bc-w hit-e">22</span>
     </div>
-    <div class="wx-legend"><i class="s"></i> intra-coset (0 mod 4: 12, 16, 20) · <i class="e"></i> inter-coset (2 mod 4: 10, 14, 18, 22)</div>
+    <div class="wx-legend"><i class="s"></i> inside a group (12, 16, 20) · <i class="e"></i> between groups (10, 14, 18, 22)</div>
   </div>
 </div>
 
-<ol>
-<li>Start with a <strong>doubly-even</strong> linear [27, 6, 12] stabilizer <strong>S</strong> — only 64 words, all with weight divisible by 4 (<code>{0:1, 12:37, 16:25, 20:1}</code>). Because S is doubly-even, S ⊆ S⊥.</li>
-<li>Look inside the self-orthogonal quotient (E₂₇ ∩ S⊥) / S for <strong>singly-even</strong> cosets (wt(t) ≡ 2 mod 4). Because t ∈ S⊥, every vector t ⊕ s satisfies wt(t ⊕ s) ≡ 2 (mod 4) — <strong>automatically skipping weights 4 and 8</strong>.</li>
-<li>Pick 8 singly-even coset leaders t₁, …, t₈ whose pairwise binary inner product is ⟨tᵢ, tⱼ⟩ = 1 (mod 2) for all i ≠ j (matrix J₈ − I₈). Then every cross-coset difference also has weight 2 + 2 − 2(1) ≡ 2 (mod 4) — <strong>again automatically avoiding weight 8</strong>.</li>
-</ol>
-<p>Find an 8-clique of mutually valid singly-even cosets inside the Cayley graph on (E₂₇ ∩ S⊥) / S, add back the core S itself, and 1 + 8 = 9 cosets of size 64 snap together into <strong>576 codewords</strong> with zero pairs at distance 8.</p>
 <div class="wx-chart">
-  <div class="wx-t">Exact pairwise distance distribution across all C(576, 2) = 165,600 pairs (27-bit extended code)</div>
-  <div class="wx-legend"><i class="s"></i> 0 mod 4 distances (within S and coset shifts) · <i class="e"></i> 2 mod 4 distances (cross-coset) · zero pairs below 10</div>
+  <div class="wx-t">Distance between every pair of messages (165,600 pairs total)</div>
+  <div class="wx-legend"><i class="s"></i> same group · <i class="e"></i> different groups · zero pairs under 10</div>
   <div class="wx-bars">
-    <div class="wx-bar"><span>d = 2, 4, 6, 8</span><i><b style="--v:0"></b></i><em>0</em></div>
-    <div class="wx-bar key"><span>d = 10 (d_min)</span><i><b class="e" style="--v:49.0"></b></i><em>41,088</em></div>
-    <div class="wx-bar"><span>d = 12</span><i><b class="s" style="--v:12.7"></b></i><em>10,656</em></div>
-    <div class="wx-bar key"><span>d = 14 (mode)</span><i><b class="e" style="--v:100"></b></i><em>83,840</em></div>
-    <div class="wx-bar"><span>d = 16</span><i><b class="s" style="--v:8.6"></b></i><em>7,200</em></div>
-    <div class="wx-bar"><span>d = 18</span><i><b class="e" style="--v:26.7"></b></i><em>22,400</em></div>
-    <div class="wx-bar"><span>d = 20</span><i><b class="s" style="--v:0.6"></b></i><em>288</em></div>
-    <div class="wx-bar"><span>d = 22 (d_max)</span><i><b class="e" style="--v:0.3"></b></i><em>128</em></div>
+    <div class="wx-bar"><span>2, 4, 6, or 8 bits</span><i><b style="--v:0"></b></i><em>0</em></div>
+    <div class="wx-bar key"><span>10 bits (closest)</span><i><b class="e" style="--v:49.0"></b></i><em>41,088</em></div>
+    <div class="wx-bar"><span>12 bits</span><i><b class="s" style="--v:12.7"></b></i><em>10,656</em></div>
+    <div class="wx-bar key"><span>14 bits (most common)</span><i><b class="e" style="--v:100"></b></i><em>83,840</em></div>
+    <div class="wx-bar"><span>16 bits</span><i><b class="s" style="--v:8.6"></b></i><em>7,200</em></div>
+    <div class="wx-bar"><span>18 bits</span><i><b class="e" style="--v:26.7"></b></i><em>22,400</em></div>
+    <div class="wx-bar"><span>20 bits</span><i><b class="s" style="--v:0.6"></b></i><em>288</em></div>
+    <div class="wx-bar"><span>22 bits (farthest)</span><i><b class="e" style="--v:0.3"></b></i><em>128</em></div>
   </div>
 </div>
 
-<h2 id="03-explore-all-576-codewords">03 · Explore all 576 codewords<a class="headerlink" href="#03-explore-all-576-codewords" title="Link to this section">#</a></h2>
-<p>Every column below is one 27-bit codeword, grouped by its coset (<strong>S</strong> in blue, singly-even cosets <strong>t₁–t₈</strong> in terracotta). <strong>Click any two codewords</strong> (or use the presets) to inspect their exact bitwise XOR and see why no two words ever get closer than 10 bits.</p>
+<h2 id="03-play-with-all-576-messages">03 · Play with all 576 messages<a class="headerlink" href="#03-play-with-all-576-messages" title="Link to this section">#</a></h2>
+<p>Each vertical strip is one 27-bit message (the base group in blue, its 8 shifted copies in orange). <strong>Tap any two strips</strong> to compare them bit by bit — they will always differ in <strong>10 or more</strong> spots.</p>
 <div class="bc-explorer" id="bc-explorer">
   <div class="bc-ex-head">
     <div class="bc-ex-title">
-      <b>Interactive 576 × 27 Codebook Atlas</b>
-      <span class="muted">Each pixel is one bit (576 codewords × 27 coordinates, all 27 columns balanced 288/288)</span>
+      <b>All 576 Messages × 27 Bits</b>
+      <span class="muted">Every bit column has exactly 288 zeros and 288 ones</span>
     </div>
     <div class="bc-ex-actions">
-      <button type="button" class="bc-mini-btn" data-preset="closest">Closest pair (d=10)</button>
-      <button type="button" class="bc-mini-btn" data-preset="core">Intra-core (d=12)</button>
-      <button type="button" class="bc-mini-btn" data-preset="farthest">Farthest (d=22)</button>
+      <button type="button" class="bc-mini-btn" data-preset="closest">Closest (10)</button>
+      <button type="button" class="bc-mini-btn" data-preset="core">Same group (12)</button>
+      <button type="button" class="bc-mini-btn" data-preset="farthest">Farthest (22)</button>
       <button type="button" class="bc-mini-btn" data-preset="random">Random pair</button>
     </div>
   </div>
 
-  <div class="bc-coset-bar" id="bc-coset-filters" role="group" aria-label="Filter codebook by coset">
+  <div class="bc-coset-bar" id="bc-coset-filters" role="group" aria-label="Filter by group">
     <button type="button" class="bc-pill active" data-coset="-1">All 576</button>
-    <button type="button" class="bc-pill" data-coset="0">S (0)</button>
-    <button type="button" class="bc-pill" data-coset="1">t₁</button>
-    <button type="button" class="bc-pill" data-coset="2">t₂</button>
-    <button type="button" class="bc-pill" data-coset="3">t₃</button>
-    <button type="button" class="bc-pill" data-coset="4">t₄</button>
-    <button type="button" class="bc-pill" data-coset="5">t₅</button>
-    <button type="button" class="bc-pill" data-coset="6">t₆</button>
-    <button type="button" class="bc-pill" data-coset="7">t₇</button>
-    <button type="button" class="bc-pill" data-coset="8">t₈</button>
+    <button type="button" class="bc-pill" data-coset="0">Core</button>
+    <button type="button" class="bc-pill" data-coset="1">Shift 1</button>
+    <button type="button" class="bc-pill" data-coset="2">Shift 2</button>
+    <button type="button" class="bc-pill" data-coset="3">Shift 3</button>
+    <button type="button" class="bc-pill" data-coset="4">Shift 4</button>
+    <button type="button" class="bc-pill" data-coset="5">Shift 5</button>
+    <button type="button" class="bc-pill" data-coset="6">Shift 6</button>
+    <button type="button" class="bc-pill" data-coset="7">Shift 7</button>
+    <button type="button" class="bc-pill" data-coset="8">Shift 8</button>
   </div>
 
   <div class="bc-canvas-frame">
-    <canvas id="bc-atlas" width="648" height="288" aria-label="Interactive bitmap of all 576 27-bit codewords grouped into 9 cosets"></canvas>
+    <canvas id="bc-atlas" width="648" height="288" aria-label="Interactive bitmap of all 576 27-bit messages"></canvas>
     <div class="bc-canvas-cap">
-      <span id="bc-hover-readout">Click any codeword in the atlas to set Word A or Word B</span>
-      <span class="muted">columns = 9 cosets × 64 words · rows = 27 bits</span>
+      <span id="bc-hover-readout">Click any strip to pick Message A or Message B</span>
+      <span class="muted">9 groups × 64 messages · 27 bits tall</span>
     </div>
   </div>
 
   <div class="bc-xor-card" id="bc-xor-card">
     <div class="bc-xor-top">
       <div class="bc-xor-picks">
-        <button type="button" class="bc-pick active" id="bc-slot-a">Picking: <b>Word A</b> <span id="bc-a-meta">#0 · S</span></button>
-        <button type="button" class="bc-pick" id="bc-slot-b"><b>Word B</b> <span id="bc-b-meta">#64 · t₁</span></button>
+        <button type="button" class="bc-pick active" id="bc-slot-a">Picking: <b>A</b> <span id="bc-a-meta">#0 · Core</span></button>
+        <button type="button" class="bc-pick" id="bc-slot-b"><b>B</b> <span id="bc-b-meta">#64 · Shift 1</span></button>
       </div>
-      <div class="bc-xor-dist">d<sub>H</sub>(A, B) = <strong id="bc-dist-val">10</strong> <span class="bc-badge-ok" id="bc-dist-ok">≥ 10 PASS</span></div>
+      <div class="bc-xor-dist">Diff = <strong id="bc-dist-val">10</strong> bits <span class="bc-badge-ok" id="bc-dist-ok">≥ 10 PASS</span></div>
     </div>
     <div class="bc-bitgrid" id="bc-bitgrid"></div>
   </div>
 </div>
 
-<h2 id="04-rigidity-why-the-six-neighbors-held-firm">04 · Rigidity &amp; why the six neighbors held firm<a class="headerlink" href="#04-rigidity-why-the-six-neighbors-held-firm" title="Link to this section">#</a></h2>
-<p>Once <code>576</code> fell, we ran a full-2²⁶ rigidity audit on the champion and swept the same doubly-even coset, supercode-quotient, ℤ₄-Gray, ℤ₄-Preparata, affine-orbit, and cavity-walk machinery across <strong>six neighboring open cells</strong> in Brouwer&rsquo;s table (over 1,800 zero-truncation graphs and 180+ full-universe cavity walks).</p>
-<ul>
-<li><strong>Exact rigidity of <code>576</code>:</strong> Across all 2²⁶ = 67,108,864 binary vectors, <strong>zero</strong> exterior words sit at distance ≥ 9 from the code, <strong>zero</strong> collide with only a single codeword, and removing any 1 or 2 cosets leaves a compatible pool of size <em>exactly</em> 64 or 128 — zero slack for a greedy swap.</li>
-<li><strong>Sharp core phase transition:</strong> Across 54 doubly-even [27, 6, 12] cores, reaching 9 × 64 = 576 occurs <em>exclusively</em> for cores with the balanced weight spectrum <code>{0:1, 12:37, 16:25, 20:1}</code>.</li>
-<li><strong>Six neighboring cells:</strong> We independently tied SOTA on 5 of 6 cells (including brand-new nonlinear ties at A₂(28, 10) = 1,024 and A₂(28, 12) = 192) and hit hard covering walls on the spacing-8 lattices — on Karlin [26, 12, 8] and [27, 13, 8], exact full-space enumeration proves every single non-codeword is already covered <strong>at least 7 times</strong> at distance ≤ 7.</li>
-</ul>
+<h2 id="04-six-neighboring-records-we-also-tested">04 · Six neighboring records we also tested<a class="headerlink" href="#04-six-neighboring-records-we-also-tested" title="Link to this section">#</a></h2>
+<p>We ran the same search on <strong>6 neighboring slots</strong> in Brouwer&rsquo;s table. We <strong>tied the world record on 5 of them</strong>, and saw why they held firm: the remaining empty spots are already crowded out from every angle.</p>
 <div class="wx-chart">
-  <div class="wx-t">Seven-cell comparative sweep across Brouwer's binary-1.html</div>
-  <div class="wx-legend">1,800+ zero-truncation Cayley / supercode / Z₄-Gray / orbit graphs + 180+ full-universe cavity walks</div>
+  <div class="wx-t">Seven Brouwer table slots tested</div>
+  <div class="wx-legend">1,800+ graph searches across CPU &amp; GPU</div>
   <table class="bc-sweep-table">
     <thead>
-      <tr><th>Cell</th><th>Prior SOTA</th><th>SDP UB</th><th>Best Found</th><th>Structural finding</th></tr>
+      <tr><th>Bits, gap</th><th>Record</th><th>We found</th><th>What we learned</th></tr>
     </thead>
     <tbody>
-      <tr class="bc-win"><td><b>A₂(26,9) = A₂(27,10)</b></td><td>512 <span class="muted">(1980)</span></td><td>1,585</td><td><b>576 (+64)</b></td><td><b>New record (+12.5%)</b> · 9 cosets of DE [27,6,12]</td></tr>
-      <tr><td>A₂(27,9) = A₂(28,10)</td><td>1,024 <span class="muted">(1980)</span></td><td>2,817</td><td>1,024 <span class="muted">tie</span></td><td>Nonlinear DE 8×128, 16×64, S ⋊ C₇ ties</td></tr>
-      <tr><td>A₂(25,9) = A₂(26,10)</td><td>384 <span class="muted">(2005)</span></td><td>836</td><td>384 <span class="muted">tie</span></td><td>DE 6×64, 12×32, S ⋊ C₅ ties; full-2²⁵ cavity-rigid</td></tr>
-      <tr><td>A₂(27,11) = A₂(28,12)</td><td>192 <span class="muted">(2026)</span></td><td>288</td><td>192 <span class="muted">tie</span></td><td>Two DE 12×16 ties; word-rigid, coset-mobile</td></tr>
-      <tr><td>A₂(26,11) = A₂(27,12)</td><td>128 <span class="muted">(1973)</span></td><td>169</td><td>128 <span class="muted">tie</span></td><td>Linear ceiling tie across 265+ graphs</td></tr>
-      <tr><td>A₂(25,7) = A₂(26,8)</td><td>4,104 <span class="muted">(2012)</span></td><td>9,275</td><td>4,096</td><td>Karlin [26,12,8] non-codewords covered ≥ 7×</td></tr>
-      <tr><td>A₂(26,7) = A₂(27,8)</td><td>8,192 <span class="muted">(1969)</span></td><td>17,099</td><td>8,192 <span class="muted">tie</span></td><td>Karlin [27,13,8] non-codewords covered ≥ 7×</td></tr>
+      <tr class="bc-win"><td><b>27 bits, gap 10</b></td><td>512 <span class="muted">(1980)</span></td><td><b>576 (+64)</b></td><td><b>New world record (+12.5%)</b></td></tr>
+      <tr><td>28 bits, gap 10</td><td>1,024 <span class="muted">(1980)</span></td><td>1,024 <span class="muted">tie</span></td><td>Tied 1,024 in brand-new nonlinear ways</td></tr>
+      <tr><td>26 bits, gap 10</td><td>384 <span class="muted">(2005)</span></td><td>384 <span class="muted">tie</span></td><td>Tied 384; zero room to swap in more</td></tr>
+      <tr><td>28 bits, gap 12</td><td>192 <span class="muted">(2026)</span></td><td>192 <span class="muted">tie</span></td><td>Two new 12×16 ways to hit 192</td></tr>
+      <tr><td>27 bits, gap 12</td><td>128 <span class="muted">(1973)</span></td><td>128 <span class="muted">tie</span></td><td>Hit the 128 wall across 265+ searches</td></tr>
+      <tr><td>26 bits, gap 8</td><td>4,104 <span class="muted">(2012)</span></td><td>4,096</td><td>Every unused spot blocked ≥ 7 times</td></tr>
+      <tr><td>27 bits, gap 8</td><td>8,192 <span class="muted">(1969)</span></td><td>8,192 <span class="muted">tie</span></td><td>Every unused spot blocked ≥ 7 times</td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="05-verify-it-yourself-in-15-lines-of-python">05 · Verify it yourself in 15 lines of Python<a class="headerlink" href="#05-verify-it-yourself-in-15-lines-of-python" title="Link to this section">#</a></h2>
-<p>The entire (27, 576, 10) code is completely specified by 6 generator rows and 9 integers. Paste this into any Python 3 terminal (zero dependencies), or download the full archival bundle from <a href="https://doi.org/10.5281/zenodo.24533121">Zenodo (10.5281/zenodo.24533121)</a>.</p>
+<h2 id="05-check-it-yourself-in-15-lines-of-python">05 · Check it yourself in 15 lines of Python<a class="headerlink" href="#05-check-it-yourself-in-15-lines-of-python" title="Link to this section">#</a></h2>
+<p>The entire 576-word codebook fits in 6 rows and 9 numbers. Run this anywhere with Python 3 (zero installs), or grab the full archive on <a href="https://doi.org/10.5281/zenodo.24533121">Zenodo</a>.</p>
 <div class="bc-recipe">
   <div class="codebox">
     <pre><code id="bc-py-snippet">import hashlib
@@ -235,8 +217,18 @@ assert len(C) == 576 and dmin == 10 and sha.startswith("4b194e3bfdd689d7")</code
   </div>
 </div>
 
+<details>
+<summary>For mathematicians: exact notation, spectrum &amp; rigidity details</summary>
+
+- **Theorem:** A₂(26, 9) = A₂(27, 10) ≥ 576 (previous lower bound 512, P. Piret 1980; SDP upper bound 1,585, Gijswijt–Mittelmann–Schrijver 2012).
+- **Construction:** Disjoint union of 9 cosets of an optimal doubly-even linear [27, 6, 12] code S (weight distribution `{0:1, 12:37, 16:25, 20:1}`), comprising S and 8 singly-even cosets inside (E₂₇ ∩ S⊥)/S with pairwise inner-product matrix J₈ − I₈ (mod 2).
+- **Exact spectra (27-bit):** weights `{0:1, 10:142, 12:37, 14:292, 16:25, 18:78, 20:1}`; pairwise distances `{10:41088, 12:10656, 14:83840, 16:7200, 18:22400, 20:288, 22:128}`. All 27 coordinates are balanced (288/288) and every single-coordinate puncturing has d_min = 9.
+- **Rigidity & phase transition:** Full-2²⁶ enumeration shows 0 exterior vectors at distance ≥ 9, 0 single-collision vectors, and exact 1-/2-coset cavity rigidity. Across 54 doubly-even [27, 6, 12] cores, 9×64 = 576 occurs exclusively for cores with weight spectrum `{0:1, 12:37, 16:25, 20:1}`.
+- **Canonical SHA-256 (sorted 26-bit decimal codewords):** `4b194e3bfdd689d78f5eb945054afa162aa2d4e1a30c6a0e43381d1f8d114c2f`.
+
+</details>
+
 <h2 id="citation">Citation<a class="headerlink" href="#citation" title="Link to this section">#</a></h2>
-<p>Please cite this work as:</p>
 <pre><code class="language-bibtex">@misc{gupta2026a2710,
   author       = {Pranay Gupta},
   title        = {{An Improved Lower Bound $A_2(26, 9) = A_2(27, 10) \ge 576$ via Singly-Even Cosets of a Doubly-Even $[27, 6, 12]$ Code}},
@@ -248,10 +240,7 @@ assert len(C) == 576 and dmin == 10 and sha.startswith("4b194e3bfdd689d7")</code
   url          = {https://doi.org/10.5281/zenodo.24533121}
 }
 </code></pre>
-<hr />
-<script src="brouwer.js" defer></script>
-
-<p>Permanent archival package (preprint PDF, LaTeX source, explicit 26-bit &amp; 27-bit code files, algebraic certificate, SHA-256 checksums, and standalone exact integer verifier): <a href="https://doi.org/10.5281/zenodo.24533121">doi.org/10.5281/zenodo.24533121</a>. Canonical code SHA-256: <code>4b194e3bfdd689d78f5eb945054afa162aa2d4e1a30c6a0e43381d1f8d114c2f</code>.</p>]]></content:encoded>
+<script src="brouwer.js" defer></script>]]></content:encoded>
     </item>
     <item>
       <title>Can frontier LLMs fix robots by editing their weights?</title>

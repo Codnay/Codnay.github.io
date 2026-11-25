@@ -2,15 +2,15 @@
   <div class="bbox wx-panel">
     <span class="label">record 0.99</span>
     <div class="wx-txt">
-      <b>A 46-year-old lower bound in Brouwer's table, broken</b>
+      <b>A 46-year-old world record, broken</b>
       <span class="wx-big">576</span>
-      <span class="wx-small">up from 512 (P. Piret, 1980) · +64 codewords (+12.5%) past the exact binary linear ceiling</span>
+      <span class="wx-small">27-bit messages spaced 10 bits apart — up from 512 (held since 1980)</span>
     </div>
-    <div class="bc-brouwer" aria-label="Excerpt of Andries Brouwer's binary-1.html table highlighting cell (27, 10) moving from 512 to 576">
-      <div class="bc-bhead"><span>aeb.win.tue.nl/codes/binary-1.html</span><button type="button" class="bc-mini-btn" id="bc-toggle-year">show 1980</button></div>
+    <div class="bc-brouwer" aria-label="Excerpt of Andries Brouwer's table showing length 27, spacing 10 moving from 512 to 576">
+      <div class="bc-bhead"><span>Brouwer's official table</span><button type="button" class="bc-mini-btn" id="bc-toggle-year">show 1980</button></div>
       <table class="bc-btable">
         <thead>
-          <tr><th>n \ d</th><th>8</th><th>10</th><th>12</th></tr>
+          <tr><th>bits \ gap</th><th>8</th><th>10</th><th>12</th></tr>
         </thead>
         <tbody>
           <tr><td>25</td><td>2048–5421</td><td>256–444</td><td>36–37</td></tr>
@@ -23,32 +23,32 @@
   </div>
 
   <div class="bbox wx-panel">
-    <span class="label">structure</span>
+    <span class="label">how it fits</span>
     <div class="wx-txt">
-      <b>Nine cosets of a doubly-even [27, 6, 12] core</b>
+      <b>Nine shifted copies of one 64-word core</b>
       <span class="wx-big">9×64</span>
-      <span class="wx-small">1 doubly-even stabilizer S + 8 singly-even cosets with pairwise inner-product matrix J₈ − I₈</span>
+      <span class="wx-small">1 wide base group (spacing 12) + 8 clever shifts (spacing 10)</span>
     </div>
     <div class="bc-matrix-wrap">
-      <div class="bc-matrix" id="bc-coset-matrix" role="grid" aria-label="9 by 9 coset minimum distance matrix"></div>
-      <div class="bc-matrix-info" id="bc-coset-info">Hover or tap any cell: blue diagonal = d<sub>min</sub> 12 inside each coset · orange off-diagonal = d<sub>min</sub> 10 across cosets.</div>
+      <div class="bc-matrix" id="bc-coset-matrix" role="grid" aria-label="9 by 9 group spacing grid"></div>
+      <div class="bc-matrix-info" id="bc-coset-info">Hover or tap any square: blue = 12 bits apart inside one group · orange = 10 bits apart between groups.</div>
     </div>
   </div>
 
   <div class="bbox wx-panel">
     <span class="label">live proof</span>
     <div class="wx-txt">
-      <b>Reconstruct &amp; certify every pair right here</b>
+      <b>Don't trust it — verify it right now</b>
       <span class="wx-big">165,600</span>
-      <span class="wx-small">exact pairwise distances + all 27 puncturings + 288/288 bit balance + SHA-256 check in your browser</span>
+      <span class="wx-small">every single message pair checked live in your browser</span>
     </div>
     <div class="bc-verifier">
       <button type="button" class="bc-run-btn" id="bc-verify-btn">▶ Verify all 165,600 pairs now</button>
       <div class="bc-vlog" id="bc-verify-log" aria-live="polite">
-        <div class="bc-vrow"><span>status</span><b id="bc-v-status">ready (reconstructs live from 6 rows + 9 ints)</b></div>
-        <div class="bc-vrow"><span>min dist (27-bit / 26-bit)</span><b id="bc-v-dmin">—</b></div>
-        <div class="bc-vrow"><span>all 27 puncturings &amp; balance</span><b id="bc-v-punc">—</b></div>
-        <div class="bc-vrow"><span>canonical SHA-256</span><b id="bc-v-sha">—</b></div>
+        <div class="bc-vrow"><span>status</span><b id="bc-v-status">ready (builds all 576 live from 6 rows + 9 numbers)</b></div>
+        <div class="bc-vrow"><span>closest pair</span><b id="bc-v-dmin">—</b></div>
+        <div class="bc-vrow"><span>bit balance</span><b id="bc-v-punc">—</b></div>
+        <div class="bc-vrow"><span>fingerprint</span><b id="bc-v-sha">—</b></div>
       </div>
     </div>
   </div>

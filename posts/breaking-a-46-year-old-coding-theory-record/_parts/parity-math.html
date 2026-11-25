@@ -1,17 +1,17 @@
 <div class="bc-parity-box">
-  <div class="wx-math" role="img" aria-label="Doubly-even core S plus 8 singly-even cosets with pairwise inner product 1 mod 2 gives 576 codewords with zero weight-8 collisions">
-    <div class="wx-chip s"><b>Core S</b><span>[27, 6, 12] · wt ≡ 0 (mod 4)</span></div><span class="wx-op">⊔</span>
-    <div class="wx-chip e"><b>8 cosets tᵢ ⊕ S</b><span>tᵢ ∈ S⊥ · wt ≡ 2 (mod 4)</span></div><span class="wx-op">+</span>
-    <div class="wx-chip"><b>⟨tᵢ, tⱼ⟩ = 1</b><span>pairwise J₈ − I₈ (mod 2)</span></div><span class="wx-op">=</span>
-    <div class="wx-chip e"><b>576 words</b><span>weight 8 impossible</span></div>
-  </div>
-  <div class="bc-mod4" aria-label="Allowed even Hamming weights from 0 to 22">
-    <div class="bc-mod4-head"><span>Even distances in C<sub>ext</sub></span><span class="muted">mod 4 parity blocks d = 4, 8 completely</span></div>
+  <ol class="wx-steps">
+    <li><b>Start wide</b><span>Take a tiny 64-word core where every string has 12, 16, or 20 ones (multiples of 4).</span></li>
+    <li><b>Shift by 2 (mod 4)</b><span>Add an offset with remainder 2 (mod 4). Every shifted word automatically skips weight 8.</span></li>
+    <li><b>Stack 8 copies</b><span>Pick 8 offsets whose 1s always overlap an odd number of times. Cross-differences skip 8 too.</span></li>
+    <li><b>576 messages</b><span>1 core + 8 shifted copies = 9 × 64 = 576 strings, with zero collisions below 10.</span></li>
+  </ol>
+  <div class="bc-mod4" aria-label="Allowed even distances between any two messages">
+    <div class="bc-mod4-head"><span>Possible gaps between two messages</span><span class="muted">mod-4 trick locks out gap 8 completely</span></div>
     <div class="bc-mod4-row">
       <span class="bc-w dead">2</span>
       <span class="bc-w dead">4</span>
       <span class="bc-w dead">6</span>
-      <span class="bc-w blocked" title="Automatically impossible: wt ≡ 2 (mod 4) across cosets and d(S) = 12 inside S">8 ✕</span>
+      <span class="bc-w blocked" title="Impossible by construction">8 ✕</span>
       <span class="bc-w hit-e">10</span>
       <span class="bc-w hit-s">12</span>
       <span class="bc-w hit-e">14</span>
@@ -20,6 +20,6 @@
       <span class="bc-w hit-s">20</span>
       <span class="bc-w hit-e">22</span>
     </div>
-    <div class="wx-legend"><i class="s"></i> intra-coset (0 mod 4: 12, 16, 20) · <i class="e"></i> inter-coset (2 mod 4: 10, 14, 18, 22)</div>
+    <div class="wx-legend"><i class="s"></i> inside a group (12, 16, 20) · <i class="e"></i> between groups (10, 14, 18, 22)</div>
   </div>
 </div>
