@@ -1,0 +1,46 @@
+<div class="bc-explorer" id="bc-explorer">
+  <div class="bc-ex-head">
+    <div class="bc-ex-title">
+      <b>Interactive 576 × 27 Codebook Atlas</b>
+      <span class="muted">Each pixel is one bit (576 codewords × 27 coordinates, all 27 columns balanced 288/288)</span>
+    </div>
+    <div class="bc-ex-actions">
+      <button type="button" class="bc-mini-btn" data-preset="closest">Closest pair (d=10)</button>
+      <button type="button" class="bc-mini-btn" data-preset="core">Intra-core (d=12)</button>
+      <button type="button" class="bc-mini-btn" data-preset="farthest">Farthest (d=22)</button>
+      <button type="button" class="bc-mini-btn" data-preset="random">Random pair</button>
+    </div>
+  </div>
+
+  <div class="bc-coset-bar" id="bc-coset-filters" role="group" aria-label="Filter codebook by coset">
+    <button type="button" class="bc-pill active" data-coset="-1">All 576</button>
+    <button type="button" class="bc-pill" data-coset="0">S (0)</button>
+    <button type="button" class="bc-pill" data-coset="1">t₁</button>
+    <button type="button" class="bc-pill" data-coset="2">t₂</button>
+    <button type="button" class="bc-pill" data-coset="3">t₃</button>
+    <button type="button" class="bc-pill" data-coset="4">t₄</button>
+    <button type="button" class="bc-pill" data-coset="5">t₅</button>
+    <button type="button" class="bc-pill" data-coset="6">t₆</button>
+    <button type="button" class="bc-pill" data-coset="7">t₇</button>
+    <button type="button" class="bc-pill" data-coset="8">t₈</button>
+  </div>
+
+  <div class="bc-canvas-frame">
+    <canvas id="bc-atlas" width="648" height="288" aria-label="Interactive bitmap of all 576 27-bit codewords grouped into 9 cosets"></canvas>
+    <div class="bc-canvas-cap">
+      <span id="bc-hover-readout">Click any codeword in the atlas to set Word A or Word B</span>
+      <span class="muted">columns = 9 cosets × 64 words · rows = 27 bits</span>
+    </div>
+  </div>
+
+  <div class="bc-xor-card" id="bc-xor-card">
+    <div class="bc-xor-top">
+      <div class="bc-xor-picks">
+        <button type="button" class="bc-pick active" id="bc-slot-a">Picking: <b>Word A</b> <span id="bc-a-meta">#0 · S</span></button>
+        <button type="button" class="bc-pick" id="bc-slot-b"><b>Word B</b> <span id="bc-b-meta">#64 · t₁</span></button>
+      </div>
+      <div class="bc-xor-dist">d<sub>H</sub>(A, B) = <strong id="bc-dist-val">10</strong> <span class="bc-badge-ok" id="bc-dist-ok">≥ 10 PASS</span></div>
+    </div>
+    <div class="bc-bitgrid" id="bc-bitgrid"></div>
+  </div>
+</div>

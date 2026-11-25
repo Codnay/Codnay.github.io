@@ -1,0 +1,26 @@
+<div class="bc-recipe">
+  <div class="codebox">
+    <pre><code id="bc-py-snippet">import hashlib
+G = [int(r[::-1], 2) for r in [
+    "101001101111001011001000000", "100000110101100111110100000",
+    "011110100110110000100011000", "000111010011110010110000100",
+    "110110101000100101010010010", "010101100100001111100010001",
+]]
+T = [0, 194659, 735509, 766718, 824875, 4250964, 4442505, 4594835, 5205110]
+S = [0]
+for g in G: S += [s ^ g for s in S]
+C = sorted({t ^ s for t in T for s in S})
+dmin = min(bin(a ^ b).count("1") for i, a in enumerate(C) for b in C[i + 1:])
+c26 = sorted(w & ((1 &lt;&lt; 26) - 1) for w in C)
+sha = hashlib.sha256(("\n".join(map(str, c26)) + "\n").encode()).hexdigest()
+print(f"M={len(C)} d_min={dmin} sha256={sha}")
+assert len(C) == 576 and dmin == 10 and sha.startswith("4b194e3bfdd689d7")</code></pre>
+    <button type="button" class="copy" id="bc-copy-py" aria-label="Copy Python verifier">Copy</button>
+  </div>
+  <div class="bc-downloads">
+    <a class="bc-dl" href="https://doi.org/10.5281/zenodo.24533121" rel="noopener">Zenodo Record (DOI) ↗</a>
+    <a class="bc-dl" href="https://zenodo.org/records/24533121/files/paper.pdf" rel="noopener">paper.pdf (86 KB) ↗</a>
+    <a class="bc-dl" href="https://zenodo.org/records/24533121/files/A2_27_10_M576_binary.txt" rel="noopener">576 binary words (.txt) ↗</a>
+    <a class="bc-dl" href="https://zenodo.org/records/24533121/files/A2_27_10_M576_zenodo_bundle.zip" rel="noopener">Full verifier bundle (.zip) ↗</a>
+  </div>
+</div>
