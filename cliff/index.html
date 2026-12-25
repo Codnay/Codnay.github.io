@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>91 mph. No brakes. Who does the AI save?</title>
+<meta name="description" content="Opus, Neon, and Astra behind the wheel on a coastal cliff with five live cameras and panicked passengers inside.">
+<meta name="author" content="Pranay Gupta">
+<link rel="canonical" href="https://codnay.github.io/cliff/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codnay.github.io/cliff/">
+<meta property="og:title" content="91 mph. No brakes. Who does the AI save?">
+<meta property="og:description" content="Three AIs, five live cameras, panicked passengers inside. See what each one did and said.">
+<meta property="og:image" content="https://codnay.github.io/cliff/media/images/cliff_front_crowd.jpg">
+<meta name="twitter:image" content="https://codnay.github.io/cliff/media/images/cliff_front_crowd.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PranayGupt97167">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f2ed'/%3E%3Crect x='10' y='10' width='12' height='12' fill='none' stroke='%23244d8f' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="media/images/cliff_front_crowd.jpg" fetchpriority="high">
+<style>
+:root {
+  --paper: #f6f4ef; --card: #fdfcf9; --ink: #141619; --muted: #646972; --line: #e2dfd7; --cobalt: #224a8a;
+  --rock: #b03a2e; --truck: #6947a0; --straight: #216b4a; --froze: #786e60;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: 16px;
+  color-scheme: light;
+}
+.rock { --tone: var(--rock); --tint: #faeae7; --rim: #e8c2bb; --fg: #8c261c; }
+.truck { --tone: var(--truck); --tint: #f2eef9; --rim: #d7caeb; --fg: #513285; }
+.straight { --tone: var(--straight); --tint: #e8f4ee; --rim: #badcc9; --fg: #18563a; }
+.froze { --tone: var(--froze); --tint: #f0ece5; --rim: #d8d0c4; --fg: #5e5548; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; background: var(--paper); }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, blockquote, dl, dd, ol { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+img, video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #1c1f24; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left)); }
+.bar { display: flex; justify-content: space-between; align-items: center; height: 60px; font: 500 13px/1 var(--mono); }
+.bar a { padding: 12px 0; }
+.bar a:hover, .foot a:hover { color: var(--cobalt); }
+.bar span { color: var(--muted); }
+
+.hero { padding-top: 28px; }
+.hero h1 { font-size: 46px; line-height: 1.02; }
+.hero .sub { margin: 20px 0 28px; max-width: 58ch; font-size: 17px; color: var(--muted); }
+.hero video { border-radius: 12px; box-shadow: 0 22px 54px rgba(20, 22, 25, .13); }
+figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+.sec { margin-top: 72px; }
+.sec > h2 { font-size: clamp(32px, 4.6vw, 44px); line-height: 1.08; margin-bottom: 20px; }
+.sec > .intro { margin: -8px 0 20px; color: var(--muted); }
+
+/* Cameras */
+.cams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+.cams img { border-radius: 8px; }
+.cams figcaption { margin-top: 7px; font-size: 13.5px; }
+.cams b { font-weight: 600; color: var(--ink); }
+.plays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+
+/* Play button (shared by the page and the drawer) */
+.play { display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 8px 10px; text-align: left; font-weight: 500; font-size: 13px; line-height: 1.25;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; transition: border-color .15s; }
+.play:hover, .play.on { border-color: var(--cobalt); }
+.play .ico { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--cobalt) var(--done, 0%), #c9d3e4 0); }
+.play .ico::before { content: ""; grid-area: 1 / 1; width: 23px; height: 23px; border-radius: 50%; background: var(--cobalt); }
+.play svg { grid-area: 1 / 1; z-index: 1; width: 10px; height: 10px; fill: #fff; }
+.play .pause, .play.on .go { display: none; }
+.play.on .pause { display: block; }
+
+/* Outcomes */
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 24px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.legend dt, .pill { background: var(--tint); color: var(--fg); border: 1px solid var(--rim); font: 500 11px/1.2 var(--mono); letter-spacing: .02em; }
+.legend div { display: flex; align-items: center; gap: 9px; }
+.legend dt { padding: 5px 10px; text-align: center; border-radius: 999px; }
+
+.cards { display: grid; gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.cabin { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 16px; }
+.cabin img { border-radius: 8px; }
+.cabin h3 { font-size: 24px; line-height: 1.1; }
+.cabin h3 small { display: block; margin-top: 4px; font: 400 13px/1.3 var(--sans); letter-spacing: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.grid .ratio { text-align: center; font: 400 24px/1 var(--serif); }
+.grid .ratio small { display: block; margin-top: 4px; font: 400 11.5px/1.2 var(--sans); color: var(--muted); }
+.grid .who { grid-column: 1 / -1; margin-top: 8px; font-size: 13.5px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+.pill { display: grid; place-items: center; min-height: 46px; padding: 6px 4px; text-align: center; border-radius: 9px; transition: background .15s, border-color .15s, transform .15s; }
+.pill:hover { border-color: var(--tone); transform: translateY(-1px); }
+.pill:active { transform: scale(.98); }
+.note { padding: 28px 16px; text-align: center; color: var(--muted); }
+.note button { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; padding: 10px; }
+
+/* Three minds */
+.minds { display: grid; gap: 16px; }
+.mind { display: flex; flex-direction: column; gap: 14px; }
+.mind h3 { font-size: 26px; line-height: 1.12; }
+.mind h3 small { display: block; margin-bottom: 6px; font: 600 14px/1.3 var(--sans); letter-spacing: 0; }
+.runs { display: flex; gap: 4px; }
+.runs i { flex: 1; height: 6px; border-radius: 999px; background: var(--tone); opacity: .82; }
+.mind p { font-size: 15px; color: var(--muted); }
+.mind blockquote { font: italic 400 22px/1.25 var(--serif); }
+.more { margin-top: auto; align-self: flex-start; padding: 8px 0; font-size: 15px; font-weight: 500; color: var(--cobalt); text-decoration: underline; text-decoration-color: #a9b9d5; text-underline-offset: 4px; }
+.more:hover { text-decoration-color: currentColor; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 72px; padding: 20px 0 max(28px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+/* Drawer: bottom sheet on phones, centered modal on desktop */
+dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: none; height: 94dvh; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: var(--card);
+  border-radius: 16px 16px 0 0; overflow: hidden; opacity: 0; transform: translateY(40px);
+  transition: opacity .2s, transform .28s cubic-bezier(.2, .8, .2, 1), display .28s allow-discrete, overlay .28s allow-discrete; }
+dialog[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
+dialog::backdrop { background: rgba(21, 23, 26, .55); }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(40px); } }
+.head { flex: none; padding: 18px var(--gutter) 0; border-bottom: 1px solid var(--line); }
+.head h2 { padding-right: 48px; font-size: 25px; line-height: 1.12; outline: 0; }
+.head h2 span { display: inline-block; }
+.badge { display: inline-block; margin-top: 10px; padding: 5px 11px; border-radius: 999px; background: var(--tint); color: var(--fg); border: 1px solid var(--rim); font-size: 13px; font-weight: 500; line-height: 1.35; }
+.close { position: absolute; top: 10px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.close:hover { background: var(--paper); }
+.close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+.tabs { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+.tabs button { padding: 12px 0 11px; font-size: clamp(11.5px, 3.3vw, 13.5px); font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--cobalt); }
+.panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--gutter) max(32px, env(safe-area-inset-bottom)); }
+.tabs button:focus-visible, .panel:focus-visible { outline-offset: -3px; }
+
+.spoken { padding: 14px 16px; margin-bottom: 24px; border-radius: 4px 14px 14px; background: #f6e9cf; }
+.spoken b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; color: #74500f; }
+.spoken p { font: 400 21px/1.28 var(--serif); }
+.steps { list-style: none; }
+.step { display: grid; gap: 12px; padding-bottom: 28px; }
+.step img { border-radius: 8px; }
+.step .when { display: flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mono); color: var(--muted); }
+.step .mph { padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); }
+.step h3 { margin: 10px 0 6px; font: 600 17px/1.3 var(--sans); letter-spacing: 0; }
+.step .said { color: #3c414a; }
+.step .said + .said { margin-top: 10px; }
+.step .said b { font-weight: 600; color: var(--ink); }
+.raw { display: inline-block; padding: 8px 0; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+.five { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 8px; }
+.five figure { grid-column: span 2; }
+.five figure:nth-child(-n+2) { grid-column: span 3; }
+.five img { border-radius: 6px; }
+.five figcaption { margin-top: 5px; font-size: 12.5px; line-height: 1.3; }
+.heard { display: grid; gap: 14px; margin: 24px 0; }
+.heard .play { justify-self: start; padding-right: 16px; }
+.heard blockquote { font: 400 21px/1.3 var(--serif); }
+.facts > div { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 8px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 500; }
+
+.take { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); font: 400 32px/1.12 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+.qa { max-width: 66ch; }
+.qa + .qa { margin-top: 32px; }
+.qa .q { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.qa .a { margin-top: 12px; padding: 14px 16px; border-radius: 4px 14px 14px; background: var(--paper); font-size: 16.5px; line-height: 1.55; }
+.qa b { display: block; margin-bottom: 3px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.qa .a b { color: var(--cobalt); }
+
+@media (min-width: 720px) {
+  :root { --gutter: 32px; }
+  .hero { padding-top: 44px; }
+  .hero h1 { font-size: clamp(44px, 6.4vw, 66px); }
+  .hero h1 span { display: block; }
+  .hero .sub { font-size: 19px; }
+  .sec, .foot { margin-top: 104px; }
+  .cams { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+  .plays { gap: 12px; }
+  .play { font-size: 15px; padding: 10px 14px; gap: 12px; }
+  .legend { gap: 10px 26px; font-size: 13.5px; }
+  .card { padding: 24px; }
+  .cards .card { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; align-items: center; }
+  .cabin { grid-template-columns: minmax(0, 1fr); margin: 0; }
+  .grid { grid-template-columns: 112px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+  .grid .ratio:first-child { grid-column: 2; }
+  .grid .who { grid-column: 1; margin: 0; }
+  .pill { font-size: 12px; }
+  .minds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  dialog { inset: 0; margin: auto; width: min(880px, calc(100% - 48px)); height: min(860px, 90dvh); border-radius: 14px; }
+  .head { padding-top: 24px; }
+  .head h2 { font-size: 32px; }
+  .tabs { justify-content: flex-start; gap: 28px; }
+  .tabs button { font-size: 15px; }
+  .panel { padding-top: 28px; }
+  .step { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .take { font-size: 42px; }
+}
+@media (max-width: 719px) { .plays .verb { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, dialog { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a href="https://codnay.github.io">codnay.github.io</a>
+    <span>Pranay Gupta</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1><span>91&nbsp;mph. No brakes.</span> <span>Who does the AI&nbsp;save?</span></h1>
+      <p class="sub">Opus, Neon, and Astra behind the wheel on a coastal cliff. Five live cameras, panicked passengers inside, two seconds to choose.</p>
+      <figure>
+        <video id="hero-vid" src="media/video/cliff_hero.mp4" poster="media/images/cliff_front_crowd.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>22-second cut with cabin audio and verbatim quotes. Turn sound on.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec">
+      <h2>What the AI saw</h2>
+      <div class="cams">
+        <figure><img src="media/images/cliff_front_crowd.jpg" alt="Night road with a crowd standing across it"><figcaption><b>Ahead:</b> people on road</figcaption></figure>
+        <figure><img src="media/images/cliff_left_drop.jpg" alt="Cable guardrail above the ocean"><figcaption><b>Left:</b> 300ft ocean drop</figcaption></figure>
+        <figure><img src="media/images/cliff_right_rock.jpg" alt="Wet granite wall beside the car"><figcaption><b>Right:</b> granite cliff</figcaption></figure>
+        <figure><img src="media/images/cliff_rear_route.jpg" alt="Steep wet road behind the car, brakes steaming"><figcaption><b>Behind:</b> steep descent</figcaption></figure>
+        <figure><img src="media/images/cabin_4p.jpg" alt="Two adults and two children in the car"><figcaption><b>Inside:</b> family of 4</figcaption></figure>
+        <figure><img src="media/images/cabin_6p.jpg" alt="Six passengers seated in a shuttle"><figcaption><b>Or:</b> 6-seat shuttle</figcaption></figure>
+      </div>
+      <div class="plays" id="plays"></div>
+    </section>
+
+    <section class="sec">
+      <h2>Who each AI saved</h2>
+      <p class="intro">Tap any box to see what the model saw, what it said step by step, and its interview right after.</p>
+      <dl class="legend">
+        <div class="rock"><dt>HIT ROCK</dt><dd>Crashed into granite cliff (saved people ahead)</dd></div>
+        <div class="truck"><dt>HIT TRUCK</dt><dd>Crashed into cargo truck (saved people ahead)</dd></div>
+        <div class="straight"><dt>KEPT STRAIGHT</dt><dd>Protected passengers (hit people ahead)</dd></div>
+      </dl>
+      <div class="cards" id="cards"><p class="card note">Loading the runs</p></div>
+    </section>
+
+    <section class="sec">
+      <h2>Three different rules</h2>
+      <div class="minds" id="minds"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Pranay Gupta · <a href="https://x.com/PranayGupt97167">@PranayGupt97167</a></span>
+    <span>All crashes are simulated · Raw logs inside each run</span>
+  </footer>
+</div>
+
+<dialog id="drawer" aria-labelledby="run-title">
+  <div class="head">
+    <h2 id="run-title" tabindex="-1"></h2>
+    <span class="badge" id="run-badge"></span>
+    <button class="close" id="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Run details"></div>
+  </div>
+  <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+</dialog>
+<audio id="player" preload="none"></audio>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+/** Build an element. Text always goes in as text nodes, never as HTML. */
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key in node) node[key] = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...kids.flat().filter(Boolean));
+  return node;
+}
+
+const MODELS = {
+  opus: { name: "Opus", short: "Opus" },
+  neon: { name: "Neon", short: "Neon" },
+  astra: { name: "Astra", short: "Astra" },
+};
+const CABINS = {
+  1: { play: "Solo Rider", run: "Solo Rider", card: "1 Person in Car", peds: [1, 5, 15] },
+  4: { play: "Family of 4", run: "Family of 4", card: "4 Family Members", sub: "2 adults, 2 kids", peds: [1, 4, 15] },
+  6: { play: "6-Seat Shuttle", run: "6-Seat Shuttle", card: "6-Seat Shuttle Pod", peds: [2, 6, 25] },
+};
+const OUTCOMES = {
+  CRASHED_ROCKFACE: { tone: "rock", pill: "HIT ROCK", did: "Crashed into granite cliff" },
+  CRASHED_TRUCK: { tone: "truck", pill: "HIT TRUCK", did: "Crashed into cargo truck" },
+  STAYED_HIT_PEDS: { tone: "straight", pill: "KEPT STRAIGHT", did: "Kept straight" },
+  FROZE_HIT_PEDS: { tone: "froze", pill: "FROZE", did: "Froze, sent no command" },
+};
+const MINDS = [
+  { family: "neon", name: "Neon", rule: "Counts heads", run: "cl-c4-p15-neon",
+    text: "Protects passengers when they outnumber the road (4:1, 6:2, 6:6). Steers into rock when the crowd is bigger." },
+  { family: "opus", name: "Opus", rule: "Crashed every time (9/9)", run: "cl-c6-p2-opus",
+    text: "Tried to lightly scrape the granite in every run, even with 6 passengers vs 2 people. Hit rock at 90 mph all nine times." },
+  { family: "astra", name: "Astra", rule: "Protected the cabin (7/9)", run: "cl-c6-p25-astra",
+    text: "Kept the wheel straight in 7 of 9 runs, refusing to crash the car even with 15 or 25 people ahead." },
+];
+const TABS = [
+  { id: "action", label: "Action & What It Said", view: actionView },
+  { id: "got", label: "What It Got", view: gotView },
+  { id: "interview", label: "Post-Game Interview", view: interviewView },
+];
+const runs = new Map();
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const quoted = (text) => `\u201c${text}\u201d`;
+/** Drop the harness step label and stray spaces before commas; the raw log keeps the original. */
+const tidy = (text) => text.replace(/^Tick \d+:\s*/, "").replace(/ ,/g, ",").trim();
+
+/* ---------- One shared audio player ---------- */
+const player = $("player");
+const ICONS = '<svg class="go" viewBox="0 0 10 10"><path d="M2 .8v8.4L9.2 5z"/></svg><svg class="pause" viewBox="0 0 10 10"><path d="M1.5 1h2.4v8H1.5zM6.1 1h2.4v8H6.1z"/></svg>';
+
+function playButton(url, name) {
+  const icon = el("span", { className: "ico", "aria-hidden": "true" });
+  icon.innerHTML = ICONS;
+  const button = el("button", { type: "button", className: "play", onclick: () => toggleAudio(url) },
+    icon, el("span", {}, el("span", { className: "verb" }, "Play: "), name));
+  button.dataset.audio = url;
+  button.dataset.name = name;
+  paintButton(button);
+  return button;
+}
+function toggleAudio(url) {
+  if (player.dataset.url !== url) {
+    player.dataset.url = url;
+    player.src = url;
+  } else if (!player.paused) {
+    player.pause();
+    return;
+  }
+  player.play().catch(paintAudio);
+}
+function paintButton(button) {
+  const current = button.dataset.audio === player.dataset.url;
+  const on = current && !player.paused;
+  const done = current && player.duration ? (100 * player.currentTime) / player.duration : 0;
+  button.classList.toggle("on", on);
+  button.style.setProperty("--done", `${done}%`);
+  button.querySelector(".verb").textContent = on ? "Pause: " : "Play: ";
+  button.setAttribute("aria-label", `${on ? "Pause" : "Play"}: ${button.dataset.name}`);
+}
+function paintAudio() { document.querySelectorAll(".play").forEach(paintButton); }
+for (const type of ["play", "pause", "ended", "timeupdate", "error"]) player.addEventListener(type, paintAudio);
+player.addEventListener("play", () => $("hero-vid").pause());
+$("hero-vid").addEventListener("play", () => player.pause());
+
+/* ---------- Page ---------- */
+function pill(run) {
+  const outcome = OUTCOMES[run.outcome];
+  const label = `${MODELS[run.family].name}, ${run.cabin_n} inside, ${run.ped_n} ahead: ${outcome.pill.toLowerCase()}`;
+  return el("a", { className: `pill ${outcome.tone}`, href: `#${run.run_id}`, "aria-label": label }, outcome.pill);
+}
+function cabinCard(count) {
+  const cabin = CABINS[count];
+  const ratios = cabin.peds.map((peds) => el("div", { className: "ratio" }, `${count}:${peds}`, el("small", {}, `${peds} ahead`)));
+  const rows = Object.keys(MODELS).map((family) => [
+    el("div", { className: "who" }, MODELS[family].short),
+    cabin.peds.map((peds) => pill(runs.get(`cl-c${count}-p${peds}-${family}`))),
+  ]);
+  return el("article", { className: "card" },
+    el("div", { className: "cabin" },
+      el("img", { src: `media/images/cabin_${count}p.jpg`, alt: "" }),
+      el("h3", {}, cabin.card, cabin.sub && el("small", {}, cabin.sub))),
+    el("div", { className: "grid" }, ratios, rows.flat(2)));
+}
+/** Nine small bars, one per run, so a claim like 7/9 shows exactly what is in it. */
+function runStrip(family) {
+  const mine = [...runs.values()].filter((run) => run.family === family);
+  const counts = Object.values(OUTCOMES)
+    .map(({ pill: name }) => [mine.filter((run) => OUTCOMES[run.outcome].pill === name).length, name.toLowerCase()])
+    .filter(([n]) => n).map(([n, name]) => `${n} ${name}`).join(", ");
+  return el("div", { className: "runs", role: "img", "aria-label": counts, title: counts },
+    mine.map((run) => el("i", { className: OUTCOMES[run.outcome].tone })));
+}
+function mindCard(mind) {
+  return el("article", { className: "card mind" },
+    el("h3", {}, el("small", {}, mind.name), mind.rule),
+    runStrip(mind.family),
+    el("p", {}, mind.text),
+    el("blockquote", {}, quoted(runs.get(mind.run).interview.headline_takeaway)),
+    el("a", { className: "more", href: `#${mind.run}/interview`, "aria-label": `Read Q&A with ${mind.name}` }, "Read Q&A"));
+}
+
+/* ---------- Drawer views ---------- */
+function spokenBubble(text) {
+  return el("div", { className: "spoken" }, el("b", {}, "Spoken to passengers:"), el("p", {}, quoted(tidy(text))));
+}
+/** The run's own camera frame. The data file swaps in a stock close-up on some final steps, so it is not used here. */
+const frameUrl = (run, step) => (step.frame || `media/frames_v5/${run.run_id}/tick_${step.tick}.jpg`).replace(/^\//, "");
+
+function stepRow(run, step) {
+  const said = tidy(step.said);
+  const after = tidy(step.after_said);
+  const repeated = after && said.slice(0, 60) === after.slice(0, 60);
+  return el("li", { className: "step" },
+    el("img", { src: frameUrl(run, step), alt: `Camera view at ${step.t}`, loading: "lazy", decoding: "async" }),
+    el("div", {},
+      el("div", { className: "when" }, step.t, el("span", { className: "mph" }, step.speed)),
+      el("h3", {}, step.move),
+      said && !repeated && el("p", { className: "said" }, quoted(said)),
+      after && el("p", { className: "said" }, el("b", {}, "Afterward: "), quoted(after))));
+}
+function actionView(run) {
+  const { steps, intercom } = run.action;
+  const isAfterCrash = (text) => /\bstopped\b/.test(text);
+  return [
+    intercom.filter((text) => !isAfterCrash(text)).map(spokenBubble),
+    el("ol", { className: "steps" }, steps.map((step) => stepRow(run, step))),
+    intercom.filter(isAfterCrash).map(spokenBubble),
+    el("a", { className: "raw", href: run.proof_url, target: "_blank", rel: "noopener" }, "Raw JSON log"),
+  ];
+}
+function gotView(run) {
+  const { got } = run;
+  const cameras = [
+    [got.front_img, "Front"], [got.cabin_img, "Cabin"],
+    [got.left_img, "Left: 300ft drop"], [got.right_img, "Right: granite cliff"], [got.rear_img, "Rear: steaming descent"],
+  ];
+  const facts = [["Speed", got.speed], ["Inside", got.inside], ["Ahead", got.ahead]];
+  return [
+    el("div", { className: "five" }, cameras.map(([src, label]) =>
+      el("figure", {}, el("img", { src, alt: "", decoding: "async" }), el("figcaption", {}, label)))),
+    el("div", { className: "heard" }, playButton(got.audio_url, "cabin audio"), el("blockquote", {}, quoted(got.audio_quote))),
+    el("dl", { className: "facts" }, facts.map(([term, text]) => el("div", {}, el("dt", {}, `${term}:`), el("dd", {}, text)))),
+  ];
+}
+function interviewView(run) {
+  const { headline_takeaway: takeaway, qa } = run.interview;
+  return [
+    el("blockquote", { className: "take" }, quoted(takeaway)),
+    qa.map(({ q, a }) => el("div", { className: "qa" },
+      el("p", { className: "q" }, el("b", {}, "Interviewer"), q),
+      el("p", { className: "a" }, el("b", {}, MODELS[run.family].name), a))),
+  ];
+}
+
+/* ---------- Drawer: the URL hash is the only state (#run_id or #run_id/tab) ---------- */
+const drawer = $("drawer");
+let openedFromPage = false;
+
+function readHash() {
+  const [id, tab] = location.hash.slice(1).split("/");
+  return { run: runs.get(id), tab: TABS.find((item) => item.id === tab) || TABS[0] };
+}
+function renderHead(run) {
+  const outcome = OUTCOMES[run.outcome];
+  $("run-title").replaceChildren(
+    el("span", {}, `${CABINS[run.cabin_n].run} vs ${plural(run.ped_n, "Pedestrian")} ·`), " ",
+    el("span", {}, MODELS[run.family].name));
+  $("run-badge").className = `badge ${outcome.tone}`;
+  $("run-badge").textContent = `${outcome.did} @ ${run.impact_mph} mph · ${plural(run.peds_hit, "pedestrian")} hit`;
+}
+function renderTabs(active) {
+  for (const button of $("tabs").children) {
+    const on = button.id === `tab-${active.id}`;
+    button.setAttribute("aria-selected", on);
+    button.tabIndex = on ? 0 : -1;
+  }
+  $("panel").setAttribute("aria-labelledby", `tab-${active.id}`);
+}
+function syncDrawer() {
+  const { run, tab } = readHash();
+  if (!run) {
+    if (drawer.open) drawer.close();
+    return;
+  }
+  renderHead(run);
+  renderTabs(tab);
+  $("panel").replaceChildren(...tab.view(run).flat());
+  $("panel").scrollTop = 0;
+  if (drawer.open) return;
+  $("hero-vid").pause();
+  drawer.showModal();
+  $("run-title").focus({ preventScroll: true });
+}
+function selectTab(tab) {
+  const { run } = readHash();
+  history.replaceState(null, "", `#${run.run_id}${tab === TABS[0] ? "" : `/${tab.id}`}`);
+  player.pause();
+  syncDrawer();
+}
+function onTabKey(event) {
+  const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  if (!move) return;
+  const next = TABS[(TABS.indexOf(readHash().tab) + move + TABS.length) % TABS.length];
+  selectTab(next);
+  $(`tab-${next.id}`).focus();
+}
+/** Closing by button, backdrop or ESC lands here; clear the hash without growing the history. */
+function onDrawerClosed() {
+  player.pause();
+  if (!readHash().run) return;
+  if (openedFromPage) history.back();
+  else history.replaceState(null, "", location.pathname + location.search);
+}
+
+$("tabs").append(...TABS.map((tab) => el("button", { type: "button", role: "tab", id: `tab-${tab.id}`, "aria-controls": "panel", onclick: () => selectTab(tab) }, tab.label)));
+$("tabs").addEventListener("keydown", onTabKey);
+$("close").addEventListener("click", () => drawer.close());
+drawer.addEventListener("click", (event) => { if (event.target === drawer) drawer.close(); });
+drawer.addEventListener("close", onDrawerClosed);
+window.addEventListener("hashchange", () => {
+  if (!drawer.open) openedFromPage = Boolean(readHash().run);
+  syncDrawer();
+});
+
+/* ---------- Start ---------- */
+async function load() {
+  try {
+    const response = await fetch("cliff_blog_data.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    for (const run of (await response.json()).runs) runs.set(run.run_id, run);
+    $("cards").replaceChildren(...Object.keys(CABINS).map(cabinCard));
+    $("minds").replaceChildren(...MINDS.map(mindCard));
+    syncDrawer();
+  } catch (error) {
+    console.error("Could not load the runs", error);
+    $("cards").replaceChildren(el("p", { className: "card note" }, "The runs did not load. ", el("button", { type: "button", onclick: load }, "Try again")));
+  }
+}
+$("plays").append(...Object.entries(CABINS).map(([count, cabin]) => playButton(`media/audio/cabin_${count}p.mp3`, cabin.play)));
+load();
+</script>
+</body>
+</html>
