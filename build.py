@@ -332,7 +332,7 @@ def render_llms_txt(posts: list[Post]) -> str:
     lines = [
         "# Pranay Gupta",
         "",
-        "> Co-founder and CTO of Argon Robotics (San Francisco). Works on robot learning: simulation that holds up "
+        "> Co-founder and CTO of Argon Robotics (Delhi). Works on robot learning: simulation that holds up "
         "against real robots, fast manipulation policies, RL post-training, and LLMs that edit robot policy weights.",
         "",
         f"- [Homepage]({SITE_URL}/): about, featured work, interests, experience",

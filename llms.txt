@@ -1,6 +1,6 @@
 # Pranay Gupta
 
-> Co-founder and CTO of Argon Robotics (San Francisco). Works on robot learning: simulation that holds up against real robots, fast manipulation policies, RL post-training, and LLMs that edit robot policy weights.
+> Co-founder and CTO of Argon Robotics (Delhi). Works on robot learning: simulation that holds up against real robots, fast manipulation policies, RL post-training, and LLMs that edit robot policy weights.
 
 - [Homepage](https://codnay.github.io/): about, featured work, interests, experience
 - [Writing](https://codnay.github.io/blog/): all posts, also as RSS at https://codnay.github.io/blog/feed.xml
